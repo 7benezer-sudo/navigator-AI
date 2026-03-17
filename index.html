@@ -1,0 +1,1202 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Navigator AI | Your Future Mentor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<style>
+
+:root {
+    --primary-blue: #007bff;
+    --success-green: #28a745;
+    --energy-orange: #ff8c00;
+    --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --glass: rgba(255, 255, 255, 0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2d3436;
+}
+
+.app-container {
+    display: flex;
+    width: 1000px;
+    height: 700px;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.sidebar {
+    width: 280px;
+    background: rgba(241, 245, 249, 0.5);
+    padding: 40px 25px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.logo h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -1px;
+    background: linear-gradient(
+        135deg, 
+        #007bff 0%, 
+        #ff8c00 50%, 
+        #764ba2 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    animation: shine 4s linear infinite;
+    text-shadow: 0px 10px 20px rgba(0, 123, 255, 0.15);
+}
+		
+		@keyframes shine {
+    0% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+    100% { background-position: 0% center; }
+}
+		.logo h2::before {
+    content: "✨";
+    -webkit-text-fill-color: initial; 
+    font-size: 24px;
+    filter: drop-shadow(0 0 5px rgba(255, 140, 0, 0.5));
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+
+		@keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.2) rotate(10deg); opacity: 0.8; }
+}
+		
+.nav-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.step {
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+
+
+.step span {
+    width: 28px;
+    height: 28px;
+    background: #e2e8f0;
+    border-radius: 8px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+
+
+
+
+.chat-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: white;
+}
+
+.chat-header {
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.status-tag {
+    background: #dcfce7;
+    color: var(--success-green);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chat-display {
+    flex: 1;
+    padding: 30px 40px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: radial-gradient(#e2e8f0 0.5px, transparent 0.5px);
+    background-size: 20px 20px;
+}
+
+.game-choice-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    animation: fadeIn 0.5s ease;
+}
+
+.choice-card {
+    background: white;
+    border: 2px solid #f1f5f9;
+    padding: 15px 20px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #475569;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.choice-card:hover {
+    border-color: var(--energy-orange);
+    color: var(--energy-orange);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -5px rgba(255, 140, 0, 0.2);
+}
+
+.message {
+    max-width: 75%;
+    padding: 16px 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    border-radius: 20px;
+}
+
+.bot-message {
+    background: #f8fafc;
+    color: #1e293b;
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+    border: 1px solid #f1f5f9;
+}
+
+.user-message {
+    background: var(--primary-blue);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 5px;
+}
+
+.input-container {
+    padding: 30px 40px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 18px;
+}
+
+input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px;
+    outline: none;
+    font-size: 15px;
+}
+
+button#send-btn {
+    background: var(--energy-orange);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button#send-btn:hover {
+    background: #e67e00;
+    transform: scale(1.05);
+}
+
+.helper-text {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 12px;
+    text-align: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+		.game-sub-page {
+    animation: fadeIn 0.5s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.choice-card {
+    border: 2px solid var(--primary-blue);
+    background: white;
+    transition: 0.3s;
+    width: 100%;
+    text-align: left;
+}
+
+.choice-card:active {
+    background: var(--primary-blue);
+    color: white;
+}
+
+
+
+
+		.header-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #64748b;
+}
+
+.icon-btn:hover {
+    background: white;
+    color: var(--primary-blue);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.settings-btn:hover svg {
+    transform: rotate(90deg);
+    color: var(--energy-orange);
+}
+
+.settings-btn svg {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+
+
+.step {
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+}
+
+.step:nth-child(3):hover {
+    background: #fff5e6;
+    border-color: var(--energy-orange);
+    color: var(--energy-orange);
+    transform: translateX(8px);
+}
+
+.step:nth-child(3).active {
+    background: white;
+    color: var(--energy-orange);
+    border: 1px solid rgba(255, 140, 0, 0.2);
+    box-shadow: 0 10px 20px rgba(255, 140, 0, 0.1);
+}
+
+.step:nth-child(3).active span {
+    background: var(--energy-orange);
+    color: white;
+    animation: pulse-glow 2s infinite;
+}
+
+
+.step:nth-child(2):hover {
+    background: #eef6ff;
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+    transform: translateX(8px);
+}
+
+.step:nth-child(2).active {
+    background: white;
+    color: var(--primary-blue);
+    border: 1px solid rgba(0, 123, 255, 0.2);
+    box-shadow: 0 10px 20px rgba(0, 123, 255, 0.1);
+}
+
+.step:nth-child(2).active span {
+    background: var(--primary-blue);
+    color: white;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.3);
+}
+
+.step:nth-child(2):hover::after {
+    content: "💭";
+    position: absolute;
+    right: 15px;
+    font-size: 12px;
+    animation: thought-fade 1.5s ease-out infinite;
+}
+
+@keyframes thought-fade {
+    0% { opacity: 0; transform: translateY(0) scale(0.8); }
+    50% { opacity: 1; transform: translateY(-10px) scale(1.1); }
+    100% { opacity: 0; transform: translateY(-15px) scale(1); }
+}
+		
+.step.active:not(:nth-child(3)) span {
+    background: var(--primary-blue);
+    color: white;
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 140, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 140, 0, 0); }
+}
+
+
+
+.step:nth-child(4):hover {
+    background: #f0fdf4; 
+    border-color: var(--success-green);
+    color: var(--success-green);
+    transform: translateX(8px);
+}
+
+.step:nth-child(4).active {
+    background: white;
+    color: var(--success-green);
+    border: 1px solid rgba(40, 167, 69, 0.2);
+    box-shadow: 0 10px 20px rgba(40, 167, 69, 0.1);
+}
+
+.step:nth-child(4).active span {
+    background: var(--success-green);
+    color: white;
+    box-shadow: 0 0 10px rgba(40, 167, 69, 0.3);
+}
+
+.step:nth-child(4):hover::after {
+    content: "🎯";
+    position: absolute;
+    right: 15px;
+    font-size: 14px;
+    animation: target-zoom 0.6s ease-out infinite alternate;
+}
+
+@keyframes target-zoom {
+    0% { transform: scale(1); filter: drop-shadow(0 0 0px var(--success-green)); }
+    100% { transform: scale(1.3); filter: drop-shadow(0 0 5px var(--success-green)); }
+}
+
+#fair-accessible-btn {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: rgba(226, 232, 240, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    margin-top: auto;
+}
+
+#fair-accessible-btn:hover {
+    background: #f0fdfa;
+    color: #0d9488; 
+    border-color: rgba(13, 148, 136, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.1);
+}
+
+#fair-accessible-btn:hover::before {
+    content: "🌍";
+    animation: rotate-globe 2s linear infinite;
+}
+
+@keyframes rotate-globe {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+	</style>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <h2> Navigator</h2>
+            </div>
+            <nav class="roadmap">
+                <p class="nav-label">YOUR PROGRESS</p>
+                <div class="step active"><span>1</span> Interests 💬</div>
+                <div class="step"><span>2</span> Strengths 🎮</div>
+                <div class="step"><span>3</span> Careers 🎯</div>
+                <div class="step"><span>4</span> University 🎓</div>
+            </nav>
+            <div class="sidebar-footer">
+					<p id="fair-accessible-btn">Fair & Accessible 🌍</p>
+            </div>
+        </aside>
+
+        <main class="chat-section">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h1>Career Navigator AI</h1>
+                    <span class="status-tag">Online Mentor</span>
+                </div>
+                <div class="header-icons">
+    <button class="icon-btn" title="Voice Interaction">🎙️</button>
+    <button class="icon-btn settings-btn" id="settings-trigger" title="Career Tools">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+    </button>
+</div>
+            </header>
+
+            <div id="chat-box" class="chat-display">
+                <div class="message bot-message">
+                    Hello! I'm your AI Career Mentor. Let's build your future-proof roadmap. 
+                    What subjects or hobbies are you most passionate about?
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="user-input" placeholder="Type your answer here..." autocomplete="off">
+                    <button id="send-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <p class="helper-text">Try: "I like Robotics and Art" or "What are growing careers?"</p>
+            </div>
+        </main>
+    </div>
+	
+
+    <script>
+const API_KEY = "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";
+const API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+const chatBox = document.getElementById('chat-box');
+const userInput = document.getElementById('user-input');
+const sendBtn = document.getElementById('send-btn');
+
+async function getCareerAdvice(userMessage) {
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${API_KEY}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: "llama-3.3-70b-versatile", 
+                messages: [
+                    {
+                        "role": "system", 
+                        "content": "You are Career Navigator AI, a friendly mentor. Your goal is to help students find careers, majors, and universities. Use the 'Career Roadmap' approach: ask about their interests, suggest skills, and provide future job market insights."
+                    },
+                    {
+                        "role": "user", 
+                        "content": userMessage
+                    }
+                ],
+                temperature: 0.7,
+                max_tokens: 1024
+            })
+        });
+
+        const data = await response.json();
+        return data.choices[0].message.content;
+
+    } catch (error) {
+        console.error("Error fetching AI response:", error);
+        return "Sorry, I'm having trouble connecting to the career database right now.";
+    }
+}
+
+function appendMessage(text, sender) {
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message', sender === 'user' ? 'user-message' : 'bot-message');
+    messageDiv.innerText = text;
+    chatBox.appendChild(messageDiv);
+    
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+sendBtn.addEventListener('click', async () => {
+    const message = userInput.value.trim();
+    
+    if (message !== "") {
+        appendMessage(message, 'user');
+        userInput.value = '';
+
+        const loadingDiv = document.createElement('div');
+        loadingDiv.classList.add('message', 'bot-message');
+        loadingDiv.innerText = "Analyzing your profile...";
+        chatBox.appendChild(loadingDiv);
+
+        const aiResponse = await getCareerAdvice(message);
+        
+        chatBox.removeChild(loadingDiv);
+        appendMessage(aiResponse, 'bot');
+    }
+});
+
+userInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        sendBtn.click();
+    }
+});
+	 
+	 
+function cleanBotMarkdown(text) {
+    return text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em>$1</em>')
+        .replace(/### (.*?)\n/g, '<h4>$1</h4>')
+        .replace(/^\s*[-*]\s+/gm, '• ');
+}
+	 </script>
+
+
+	<script>
+
+const STRENGTHS_API_KEY = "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";
+const STRENGTHS_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+const strengthScenarios = [
+    {
+        question: "Scenario 1: You're at a Robotics competition and the main robot's code fails 5 minutes before the start. What do you do? 🤖",
+        options: [
+            { text: "Dive into the code to find the bug immediately", trait: "Technical & Analytical" },
+            { text: "Calm the team down and assign new quick tasks", trait: "Leadership & Emotional Intelligence" },
+            { text: "Think of a creative way to use the backup parts", trait: "Creative & Visionary" }
+        ]
+    },
+    {
+        question: "Scenario 2: You are tasked with designing a new app for your school. What part excites you most? 📱",
+        options: [
+            { text: "Building the logic and database", trait: "Problem Solving" },
+            { text: "Designing the colors, icons, and layout", trait: "Artistic & User-Centric" },
+            { text: "Interviewing students to see what they need", trait: "Empathy & Communication" }
+        ]
+    }
+];
+
+let currentScenario = 0;
+let collectedTraits = [];
+
+function startStrengthsGame() {
+    const chatBox = document.getElementById('chat-box');
+    const inputArea = document.querySelector('.input-wrapper');
+    
+    chatBox.innerHTML = ''; 
+    inputArea.style.opacity = '0.5';
+    inputArea.style.pointerEvents = 'none'; 
+
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.step')[1].classList.add('active'); 
+
+    renderScenario();
+}
+
+function renderScenario() {
+    const chatBox = document.getElementById('chat-box');
+    
+    if (currentScenario >= strengthScenarios.length) {
+        analyzeStrengths();
+        return;
+    }
+
+    const scenario = strengthScenarios[currentScenario];
+    const gameDiv = document.createElement('div');
+    gameDiv.className = 'game-sub-page';
+    
+    gameDiv.innerHTML = `
+        <div class="message bot-message">
+            <strong>Round ${currentScenario + 1} of ${strengthScenarios.length}</strong><br>
+            ${scenario.question}
+        </div>
+        <div class="game-choice-container">
+            ${scenario.options.map(opt => `
+                <button class="choice-card" onclick="handleGameSelection('${opt.trait}', '${opt.text}')">
+                    ${opt.text}
+                </button>
+            `).join('')}
+        </div>
+    `;
+    
+    chatBox.appendChild(gameDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+async function handleGameSelection(trait, text) {
+    collectedTraits.push(trait);
+    appendMessage(text, 'user');
+    currentScenario++;
+    
+    setTimeout(() => {
+        renderScenario();
+    }, 500);
+}
+
+async function analyzeStrengths() {
+    const inputArea = document.querySelector('.input-wrapper');
+    inputArea.style.opacity = '1';
+    inputArea.style.pointerEvents = 'auto';
+
+    appendMessage("Game Complete! 🎮 Analyzing your unique profile...", 'bot');
+
+    const analysisPrompt = `The student completed a gamified quiz. Their choices revealed these traits: ${collectedTraits.join(', ')}. 
+    As the Career Navigator AI, explain their top 'Hidden Strength' and suggest 7 future-proof careers. [cite: 32]`;
+
+    try {
+        const response = await fetch(STRENGTHS_API_URL, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${STRENGTHS_API_KEY}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: "llama-3.3-70b-versatile",
+                messages: [{ role: "system", content: "You are a professional Career Mentor." },
+                           { role: "user", content: analysisPrompt }]
+            })
+        });
+
+        const data = await response.json();
+        appendMessage(data.choices[0].message.content, 'bot');
+    } catch (error) {
+        appendMessage("I've identified your strengths, but I'm having trouble connecting to my database. You show high potential in " + collectedTraits[0], 'bot');
+    }
+}
+
+document.querySelectorAll('.step')[1].addEventListener('click', startStrengthsGame);
+
+
+
+
+
+function backToInterests() {
+    const chatBox = document.getElementById('chat-box');
+    const inputArea = document.querySelector('.input-wrapper');
+    const steps = document.querySelectorAll('.step');
+
+    inputArea.style.opacity = '1';
+    inputArea.style.pointerEvents = 'auto';
+
+    steps.forEach(s => s.classList.remove('active'));
+    steps[0].classList.add('active');
+
+    chatBox.innerHTML = `
+        <div class="message bot-message">
+            Hello! I'm your AI Career Mentor. Let's build your future-proof roadmap. 
+            What subjects or hobbies are you most passionate about?
+        </div>
+    `;
+    
+    currentScenario = 0;
+    collectedTraits = [];
+}
+
+document.querySelectorAll('.step')[0].addEventListener('click', backToInterests);
+	</script>
+
+
+	<script>
+		
+
+const CAREERS_API_KEY = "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";
+const CAREERS_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+async function startCareersSubPage() {
+    const chatBox = document.getElementById('chat-box');
+    const inputArea = document.querySelector('.input-wrapper');
+    const steps = document.querySelectorAll('.step');
+
+    chatBox.innerHTML = ''; 
+    inputArea.style.opacity = '0.5';
+    inputArea.style.pointerEvents = 'none';
+    steps.forEach(s => s.classList.remove('active'));
+    steps[2].classList.add('active'); 
+
+    const loadingDiv = document.createElement('div');
+    loadingDiv.className = 'game-sub-page';
+    loadingDiv.innerHTML = `<div class="message bot-message">🎯 Matching your strengths (<b>${collectedTraits.join(', ')}</b>) to global markets...</div>`;
+    chatBox.appendChild(loadingDiv);
+
+    const careerPrompt = `The student has these traits: ${collectedTraits.join(', ')}. 
+    Briefly suggest 3 careers and explain the 'Future Insight' (growth/decline) for each. [cite: 32]`;
+
+    try {
+        const response = await fetch(CAREERS_API_URL, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${CAREERS_API_KEY}`,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                model: "llama-3.3-70b-versatile",
+                messages: [
+                    { role: "system", content: "You are the Career Navigator AI mentor. [cite: 17]" },
+                    { role: "user", content: careerPrompt }
+                ]
+            })
+        });
+
+        const data = await response.json();
+        
+        chatBox.innerHTML = `
+            <div class="game-sub-page">
+                <div class="message bot-message">
+                    <h3>🎯 Career Roadmap Suggestions</h3>
+                    <p>${data.choices[0].message.content}</p>
+                </div>
+                <div class="message bot-message" style="background: #e3f2fd; border: 1px solid #2196f3;">
+                    <p>🎓 <b>Ready to Navigate?</b> Click below to see the Top 10 Universities and Courses for these paths.</p>
+                    <div class="game-choice-container" style="margin-top: 15px;">
+                        <button class="choice-card" id="find-uni-btn" style="background: var(--energy-orange); color: white; border: none;">
+                            List Top 10 Universities & Majors 🎓
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('find-uni-btn').addEventListener('click', async () => {
+            const loadingMsg = "Searching for real university matches and official links... 🌐";
+            appendMessage(loadingMsg, 'bot');
+
+            const uniPrompt = `Based on the traits ${collectedTraits.join(', ')}, list the TOP 10 real-world universities and the specific majors they offer. 
+            Format the response as a JSON array of objects: [{"name": "University Name", "major": "Specific Major", "url": "official university website url"}]. 
+            ONLY return the JSON array.`;
+
+            try {
+                const uniResponse = await fetch(CAREERS_API_URL, {
+                    method: "POST",
+                    headers: { "Authorization": `Bearer ${CAREERS_API_KEY}`, "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        model: "llama-3.3-70b-versatile",
+                        messages: [{ role: "user", content: uniPrompt }]
+                    })
+                });
+
+                const uniData = await uniResponse.json();
+                const universities = JSON.parse(uniData.choices[0].message.content);
+
+                const listContainer = document.createElement('div');
+                listContainer.className = 'game-sub-page';
+                listContainer.innerHTML = `<div class="message bot-message"><b>Top 10 University Matches:</b></div>`;
+
+                universities.forEach(uni => {
+                    const btn = document.createElement('button');
+                    btn.className = 'choice-card';
+                    btn.style.width = '100%';
+                    btn.style.marginBottom = '10px';
+                    btn.innerHTML = `<span>🎓</span> <div><b>${uni.name}</b><br><small>Major: ${uni.major}</small></div>`;
+                    
+                    btn.onclick = () => window.open(uni.url, '_blank');
+                    listContainer.appendChild(btn);
+                });
+
+                chatBox.appendChild(listContainer);
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+            } catch (e) {
+                appendMessage("I found 10 universities, but I'm having trouble generating the direct links. Try searching for 'Top Tech Universities'.", 'bot');
+            }
+        });
+
+    } catch (error) {
+        chatBox.innerHTML = `<div class="message bot-message">Error connecting to mentor database. [cite: 14]</div>`;
+    }
+}
+
+document.querySelectorAll('.step')[2].addEventListener('click', startCareersSubPage);
+		
+	</script>
+
+
+
+<script>
+
+
+const UNI_API_KEY = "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";
+const UNI_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+async function startUniversityPhase() {
+    const chatBox = document.getElementById('chat-box');
+    const steps = document.querySelectorAll('.step');
+
+    chatBox.innerHTML = `
+        <div class="game-sub-page">
+            <div class="message bot-message">
+                <h3>📍 University Locator</h3>
+                <p>To find the best matches near you, please provide your location and target career.</p>
+                
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                    <input type="text" id="user-country" placeholder="Country (e.g., Ethiopia)" class="choice-card" style="text-align: left; padding: 12px;">
+                    <input type="text" id="user-city" placeholder="City (e.g., Addis Ababa)" class="choice-card" style="text-align: left; padding: 12px;">
+                    <input type="text" id="user-career" placeholder="Chosen Career (e.g., Robotics Engineer)" class="choice-card" style="text-align: left; padding: 12px;">
+                    
+                    <button id="search-uni-btn" class="choice-card" style="background: var(--success-green); color: white; border: none; font-weight: bold; cursor: pointer;">
+                        Find Universities & Locate on Map 🔍
+                    </button>
+                </div>
+            </div>
+            <div id="uni-results-container"></div>
+        </div>
+    `;
+
+    steps.forEach(s => s.classList.remove('active'));
+    steps[3].classList.add('active'); 
+
+    document.getElementById('search-uni-btn').onclick = async () => {
+        const country = document.getElementById('user-country').value;
+        const city = document.getElementById('user-city').value;
+        const career = document.getElementById('user-career').value;
+        const resultsDiv = document.getElementById('uni-results-container');
+
+        if (!country || !city || !career) {
+            alert("Please fill in all three fields!");
+            return;
+        }
+
+        resultsDiv.innerHTML = `<div class="message bot-message">Searching for ${career} programs in ${city}...</div>`;
+
+        const searchPrompt = `In the city of ${city}, ${country}, find 10 real universities that offer courses for a ${career}. 
+        If the career is NOT available in that city, say "The chosen career is not available here, but I can provide related careers" and then list the best alternatives in that city.
+        Return the list as a JSON array of objects: [{"name": "Uni Name", "course": "Specific Course", "address": "Full Address for Google Maps"}]. 
+        Only return the JSON.`;
+
+        try {
+            const response = await fetch(UNI_API_URL, {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${UNI_API_KEY}`, "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    model: "llama-3.3-70b-versatile",
+                    messages: [{ role: "system", content: "You are a precise Academic Locator." }, { role: "user", content: searchPrompt }]
+                })
+            });
+
+            const data = await response.json();
+            const unis = JSON.parse(data.choices[0].message.content);
+
+            resultsDiv.innerHTML = `<div class="message bot-message"><b>Top Matches for your Location:</b></div>`;
+            
+            unis.forEach(uni => {
+                const uniCard = document.createElement('div');
+                uniCard.className = 'choice-card';
+                uniCard.style.textAlign = 'left';
+                uniCard.style.marginBottom = '10px';
+                
+                const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(uni.name + " " + uni.address)}`;
+                
+                uniCard.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <b>${uni.name}</b><br>
+                            <small>📚 Course: ${uni.course}</small>
+                        </div>
+                        <button onclick="window.open('${mapUrl}', '_blank')" style="background: #4285F4; color: white; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;">
+                            Locate on Map 📍
+                        </button>
+                    </div>
+                `;
+                resultsDiv.appendChild(uniCard);
+            });
+
+        } catch (e) {
+            resultsDiv.innerHTML = `<div class="message bot-message">Could not find specific universities. Please check your location or try a broader career name.</div>`;
+        }
+    };
+}
+
+document.querySelectorAll('.step')[3].addEventListener('click', startUniversityPhase);
+
+
+
+
+
+
+
+
+
+</script>
+
+
+
+<script>
+
+
+const ROADMAP_API_KEY = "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";
+const ROADMAP_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+document.getElementById('settings-trigger').addEventListener('click', showSettingsMenu);
+
+function showSettingsMenu() {
+    const chatBox = document.getElementById('chat-box');
+    
+    const settingsDiv = document.createElement('div');
+    settingsDiv.className = 'game-sub-page';
+    settingsDiv.innerHTML = `
+        <div class="message bot-message" style="border: 2px solid var(--energy-orange); background: #fffcf9;">
+            <strong>⚙️ Career Strategy Tools</strong><br>
+            Select a tool to generate deep insights. [cite: 8]
+        </div>
+        <div class="game-choice-container">
+            <button class="choice-card" onclick="askForCareer('roadmap')">
+                <span>🛤️</span> Career Roadmap [cite: 31]
+            </button>
+            <button class="choice-card" onclick="askForCareer('insights')">
+                <span>📈</span> Future Market Insights [cite: 32]
+            </button>
+        </div>
+    `;
+    chatBox.appendChild(settingsDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function askForCareer(type) {
+    const chatBox = document.getElementById('chat-box');
+    const promptText = type === 'roadmap' ? 
+        "Which specific career do you want a roadmap for? 🛤️" : 
+        "Which career should I analyze for future growth/decline? 📈";
+    
+    const inputDiv = document.createElement('div');
+    inputDiv.className = 'game-sub-page';
+    inputDiv.innerHTML = `
+        <div class="message bot-message" style="width: 100%; border-left: 5px solid var(--energy-orange);">
+            <strong>Target Career:</strong><br>
+            <p style="margin-bottom: 15px; font-size: 0.9em; color: #64748b;">${promptText}</p>
+            
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <input type="text" id="target-career-input" 
+                    placeholder="e.g. Robotics Engineer" 
+                    style="width: 100%; padding: 14px; border-radius: 12px; border: 2px solid #e2e8f0; outline: none; font-size: 15px; background: white; transition: border-color 0.3s;">
+                
+                <button onclick="processSettingsRequest('${type}')" 
+                    style="width: 100%; background: var(--energy-orange); color: white; border: none; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; transition: transform 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                    Generate Plan 🚀
+                </button>
+            </div>
+        </div>
+    `;
+    chatBox.appendChild(inputDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    setTimeout(() => {
+        const input = document.getElementById('target-career-input');
+        if(input) input.focus();
+    }, 100);
+}
+
+
+async function processSettingsRequest(type) {
+    const careerInput = document.getElementById('target-career-input');
+    const career = careerInput.value.trim();
+    
+    if (!career) {
+        careerInput.style.borderColor = "red";
+        alert("Please enter a career name first!");
+        return;
+    }
+
+    appendMessage(`Analyzing ${career} for you... ⏳`, 'bot');
+
+    if (type === 'roadmap') {
+        await generateRoadmap(career);
+    } else {
+        await generateFutureInsights(career);
+    }
+}
+
+async function generateRoadmap(career) {
+    const roadmapPrompt = `Create a detailed Career Roadmap for a student wanting to become a ${career}. 
+    Based on their traits (${collectedTraits.join(', ')}), provide:
+    1. Specific Technical & Soft Skills to learn.
+    2. Recommended University Courses or Majors.
+    3. Practical Activities and Projects.
+    Format with clear headers and bullet points.`;
+
+    await fetchAIResponse(roadmapPrompt, "Career Strategist", "var(--primary-blue)", "🛤️ Your Custom Roadmap");
+}
+
+async function generateFutureInsights(career) {
+    const insightPrompt = `Provide 'Future Insights' for the career: ${career}. 
+    Include:
+    1. Growth or decline status in the next 10 years.
+    2. How AI and automation will impact this specific job.
+    3. Growing sub-fields or specializations.`;
+
+    await fetchAIResponse(insightPrompt, "Market Analyst", "var(--success-green)", "📈 Future Market Insights");
+}
+
+async function fetchAIResponse(prompt, role, color, title) {
+    const chatBox = document.getElementById('chat-box');
+    try {
+        const response = await fetch(ROADMAP_API_URL, {
+            method: "POST",
+            headers: { 
+                "Authorization": `Bearer ${ROADMAP_API_KEY}`, 
+                "Content-Type": "application/json" 
+            },
+            body: JSON.stringify({
+                model: "llama-3.3-70b-versatile",
+                messages: [
+                    { role: "system", content: `You are a ${role}.` },
+                    { role: "user", content: prompt }
+                ]
+            })
+        });
+
+        const data = await response.json();
+        const content = data.choices[0].message.content;
+
+        const resultDiv = document.createElement('div');
+        resultDiv.className = 'message bot-message';
+        resultDiv.style.borderLeft = `5px solid ${color}`;
+        resultDiv.innerHTML = `<h3>${title}</h3><br>${cleanBotMarkdown(content)}`;
+        
+        chatBox.appendChild(resultDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    } catch (e) {
+        appendMessage("I couldn't reach the career database. Please check your connection.", 'bot');
+    }
+}
+
+
+</script>
+
+
+
+<script>
+
+
+const FAIR_API_KEY = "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";
+const FAIR_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+document.getElementById('fair-accessible-btn').addEventListener('click', showFairnessPolicy);
+
+async function showFairnessPolicy() {
+    const chatBox = document.getElementById('chat-box');
+    
+    appendMessage("Accessing our 'Fair & Accessible' framework... 🌍", 'bot');
+
+    const policyPrompt = `Explain the "Fair & Accessible" policy for the Career Navigator AI. 
+    Focus on three pillars:
+    1. Inclusion: How we provide global career data (like the University Locator) for students in all regions.
+    2. Data Privacy: Explain that we use AI to guide, not to store personal sensitive data.
+    3. Bias Mitigation: How the AI provides objective career advice regardless of a student's background.
+    Keep it encouraging, professional, and clear. Use bullet points.`;
+
+    try {
+        const response = await fetch(FAIR_API_URL, {
+            method: "POST",
+            headers: { 
+                "Authorization": `Bearer ${FAIR_API_KEY}`, 
+                "Content-Type": "application/json" 
+            },
+            body: JSON.stringify({
+                model: "llama-3.3-70b-versatile",
+                messages: [
+                    { role: "system", content: "You are the Ethics & Inclusion lead for Career Navigator AI." },
+                    { role: "user", content: policyPrompt }
+                ]
+            })
+        });
+
+        const data = await response.json();
+        const content = data.choices[0].message.content;
+
+        const policyDiv = document.createElement('div');
+        policyDiv.className = 'message bot-message';
+        policyDiv.style.borderLeft = "5px solid #28a745";
+        policyDiv.style.background = "#f0fff4";
+        policyDiv.innerHTML = `
+            <h3 style="color: #28a745;">🌍 Our Commitment to You</h3><br>
+            ${cleanBotMarkdown(content)}
+            <br>
+            <small style="color: #64748b;"><i>This tool is designed to democratize career guidance for everyone, everywhere.</i></small>
+        `;
+        
+        chatBox.appendChild(policyDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+    } catch (e) {
+        appendMessage("Our Fair & Accessible policy focuses on global inclusion, data privacy, and unbiased mentoring. I'm currently unable to load the full document.", 'bot');
+    }
+}
+</script>
+
+
+
+	
+</body>
+</html>
